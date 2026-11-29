@@ -1,0 +1,19 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-07T12:00:00Z"},
+  "title": "Demolish Doomscroll UI",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "Lock screen", "radius": 36},
+    "Today.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "Today tab", "radius": 36, "is_interactive": true},
+    "SetupLimit.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "Setup: daily limit (scroll it)", "radius": 36, "is_interactive": true},
+    "SetupPenalty.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "Setup: penalty (scroll it)", "radius": 36, "is_interactive": true},
+    "Stats.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "Stats tab", "radius": 36, "is_interactive": true}
+  },
+  "order": ["Main.dc.html", "Today.dc.html", "SetupLimit.dc.html", "SetupPenalty.dc.html", "Stats.dc.html"],
+  "notes": {
+    "heading": {"x": 0, "y": -260, "text": "Black, white, grey. One button per screen. Scroll wheels.", "kind": "title1", "maxW": 2270}
+  },
+  "designSystems": []
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setup: penalty</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A0A0A0}a:hover{color:#FFFFFF}
+.wheel{scrollbar-width:none}
+.wheel::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 120px 32px 40px;">
+<h1 style="margin: 0; font-size: 34px; font-weight: 400; text-align: center; letter-spacing: -0.3px;">When you go over</h1>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 22px; color: #A0A0A0; text-align: center; max-width: 300px;">This is what one 30-minute unlock costs. You can change it for tomorrow, not today.</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 100%; padding: 4px; box-sizing: border-box; border-radius: 26px; background: #1C1C1E;">
+<button type="button" onClick="{{pickMoney}}" style="height: 44px; border: none; border-radius: 22px; background: {{moneyBg}}; color: {{moneyFg}}; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer;">Money</button>
+<button type="button" onClick="{{pickAds}}" style="height: 44px; border: none; border-radius: 22px; background: {{adsBg}}; color: {{adsFg}}; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer;">Ads</button>
+</div>
+<sc-if value="{{isMoney}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 32px; position: relative; width: 160px; height: 240px;">
+<div style="position: absolute; left: 0; right: 0; top: 96px; height: 48px; border-radius: 14px; background: #1C1C1E;"></div>
+<div class="wheel" aria-label="Price in Singapore dollars" ref="{{pRef}}" onScroll="{{onPrice}}" style="position: absolute; inset: 0; height: 240px; overflow-y: scroll; scroll-snap-type: y mandatory;">
+<div style="height: 96px;"></div>
+<sc-for list="{{prices}}" as="it" hint-placeholder-count="5">
+<div style="height: 48px; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; font-size: {{it.size}}; color: {{it.color}};">{{it.label}}</div>
+</sc-for>
+<div style="height: 96px;"></div>
+</div>
+</div>
+<p style="margin: 32px 0 0; font-size: 17px;">{{moneyLine}}</p>
+<p style="margin: 8px 0 0; font-size: 14px; color: #A0A0A0;">Up to S$100 a day</p>
+</sc-if>
+<sc-if value="{{isAds}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 72px; display: flex; flex-direction: column; gap: 12px; width: 100%;">
+<sc-for list="{{adOptions}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" style="display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 24px; border: none; border-radius: 20px; background: #1C1C1E; color: #FFFFFF; font-family: inherit; font-size: 17px; cursor: pointer;">
+<span>{{o.label}}</span>
+<span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{o.ring}}; background: {{o.dot}};"></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 32px 0 0; font-size: 14px; color: #A0A0A0; text-align: center;">Short video ads. You see the count before you start.</p>
+</sc-if>
+<div style="flex-grow: 1;"></div>
+<a href="Today.dc.html" style="width: 100%; height: 56px; border-radius: 28px; background: #2C2C2E; color: #FFFFFF; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none;">Start</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { money: true, p: 4, ads: 5 };
+}
+renderVals() {
+const s = this.state;
+const prices = [];
+for (let i = 0; i < 100; i++) {
+prices.push({ label: 'S$' + (i + 1), size: i === s.p ? '26px' : '21px', color: i === s.p ? '#FFFFFF' : '#6A6A6A' });
+}
+const adOptions = [3, 5, 10].map((n) => ({
+label: n + ' ads per unlock',
+ring: n === s.ads ? '#FFFFFF' : '#6A6A6A',
+dot: n === s.ads ? '#FFFFFF' : 'transparent',
+pick: () => this.setState({ ads: n }),
+}));
+return {
+isMoney: s.money,
+isAds: !s.money,
+moneyBg: s.money ? '#48484A' : 'transparent',
+moneyFg: s.money ? '#FFFFFF' : '#A0A0A0',
+adsBg: s.money ? 'transparent' : '#48484A',
+adsFg: s.money ? '#A0A0A0' : '#FFFFFF',
+pickMoney: () => this.setState({ money: true }),
+pickAds: () => this.setState({ money: false }),
+prices: prices,
+moneyLine: 'S$' + (s.p + 1) + ' to unlock 30 minutes',
+adOptions: adOptions,
+onPrice: (e) => this.setState({ p: Math.min(99, Math.max(0, Math.round(e.target.scrollTop / 48))) }),
+pRef: (el) => { if (el && el !== this.pEl) { el.scrollTop = this.state.p * 48; this.pEl = el; } },
+};
+}
+}
+</script>
+</body>
+</html>

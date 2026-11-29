@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lock screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A0A0A0}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 150px 32px 40px;">
+<h1 style="margin: 0; font-size: 34px; font-weight: 400; text-align: center; letter-spacing: -0.3px;">Instagram is locked</h1>
+<p style="margin: 18px 0 0; font-size: 26px; font-weight: 600; color: {{accent}};">1 h</p>
+<p style="margin: 22px 0 0; font-size: 15px; line-height: 22px; color: #A0A0A0; text-align: center; max-width: 300px;">You used all your time for today. Unlock 30 minutes, or come back after midnight.</p>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%;">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+<span style="font-size: 20px; font-weight: 500;">12 min</span>
+<span style="font-size: 13px; color: #A0A0A0;">over limit</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+<span style="font-size: 20px; font-weight: 500;">4 days</span>
+<span style="font-size: 13px; color: #A0A0A0;">streak</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+<span style="font-size: 20px; font-weight: 500;">S$15</span>
+<span style="font-size: 13px; color: #A0A0A0;">money lost</span>
+</div>
+</div>
+<div style="flex-grow: 1;"></div>
+<button type="button" style="width: 100%; height: 56px; border: none; border-radius: 28px; background: #2C2C2E; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 500; cursor: pointer;">S$5 to unlock 30 minutes</button>
+<button type="button" style="margin-top: 12px; min-height: 44px; border: none; background: none; color: #A0A0A0; font-family: inherit; font-size: 14px; cursor: pointer;">Emergency unlock · 1 left this week</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFFFFF","options":["#FFFFFF","#4C9DFF","#A0A0A0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#FFFFFF' };
+}
+}
+</script>
+</body>
+</html>
